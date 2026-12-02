@@ -102,8 +102,9 @@ If SELinux is in enforcing mode, several additional actions will be taken:
 
 ## Dependencies
 
-- [community.general](https://galaxy.ansible.com/ui/repo/published/community/general/), if `pkgin` is the package
-  manager or SELinux is enabled and `cerbot_well_known_root` is defined.
+- If `pkgin` is the package manager, install `community.general` on the controller.
+- If SELinux is enabled on the target, install both collections on the controller with
+  `ansible-galaxy collection install community.general ansible.posix`.
 
 ## Example Playbook
 
