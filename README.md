@@ -45,6 +45,9 @@ All variables are optional.
 With `nginx_source: nginx.org`, the role configures the nginx.org `stable` or `mainline` repository and installs nginx
 from it. On Debian-based systems, APT is configured to prefer packages from the nginx.org repository.
 
+This is only supported for new installations. On a host where nginx is already installed from the distribution's
+packages, that nginx may be left in place.
+
 Note that the nginx.org packages do not follow distribution conventions for configuration and layout. However, this role
 does configure Debian-style `/etc/nginx/sites-{available,enabled}` include directories regardless of how or on what OS
 nginx is installed. On Debian-based systems, nginx.org packages are configured to run as the `nginx` user rather than
