@@ -34,12 +34,18 @@
           Pin: release o=nginx
           Pin-Priority: 900
         mode: "0644"
-      register: __nginx_org_pin
+
+    # The cache must also be updated if a previous run added the repository but failed before updating the cache
+    - name: Check for nginx.org package lists
+      ansible.builtin.find:
+        paths: /var/lib/apt/lists
+        patterns: "nginx.org_*_Packages*"
+      register: __nginx_org_lists
 
     - name: Install nginx (nginx.org)
       ansible.builtin.apt:
         name: "{{ ['nginx'] + nginx_extra_packages }}"
-        update_cache: "{{ __nginx_org_repo is changed or __nginx_org_pin is changed }}"
+        update_cache: "{{ __nginx_org_repo is changed or __nginx_org_lists.matched == 0 }}"
       notify:
         - Restart nginx
 
