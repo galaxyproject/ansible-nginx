@@ -29,7 +29,7 @@ All variables are optional.
 | `nginx_source` | `os` | Where to install nginx from: `os` for the distribution's packages, or `nginx.org` for the official nginx.org repository (Debian, Ubuntu, and EL only, see [Installing from nginx.org](#installing-from-nginxorg)). |
 | `nginx_org_channel` | `stable` | nginx.org repository to use when `nginx_source` is `nginx.org`: `stable` or `mainline`. |
 | `nginx_extra_packages` | empty list | Additional packages to install on EL and Debian-based systems in the same transaction as nginx, such as dynamic modules. |
-| `nginx_load_modules` | empty list | Dynamic modules to load on EL, or with `nginx_source: nginx.org`, a list of dictionaries with keys `path` (relative to the modules directory, `/usr/lib64/nginx/modules` on EL and `/usr/lib/nginx/modules` on Debian-based systems, or absolute) and `order` (default `50`). |
+| `nginx_load_modules` | empty list | Dynamic modules to load, a list of dictionaries with keys `path` (relative to the modules directory, `/usr/lib64/nginx/modules` on EL and `/usr/lib/nginx/modules` on Debian-based systems, or absolute) and `order` (default `50`). Only used on EL, or with `nginx_source: nginx.org`. |
 | `nginx_flavor` | `core` | nginx package to install (for choices, see the `nginx` metapackage providers for your Debian-based distribution, the value is the package name after `nginx-`). Ignored on RedHat- and pkgin-based distributions, and with `nginx_source: nginx.org`. |
 | `nginx_servers` | empty list | A list of `server {}` (virtualhost) templates (relative to `nginx_server_src_dir`, file ending `.j2` is automatically added to list entries when searching). |
 | `nginx_ssl_servers` | empty list | Like `nginx_servers`, but only installed if SSL is configured. |
@@ -46,7 +46,8 @@ With `nginx_source: nginx.org`, the role configures the nginx.org `stable` or `m
 from it. On Debian-based systems, APT is configured to prefer packages from the nginx.org repository.
 
 This is only supported for new installations. On a host where nginx is already installed from the distribution's
-packages, that nginx may be left in place.
+packages, that nginx may be left in place. Changing `nginx_source` back to `os` does not remove the nginx.org repository
+or, on Debian-based systems, the APT preference for it.
 
 Note that the nginx.org packages do not follow distribution conventions for configuration and layout. However, this role
 does configure Debian-style `/etc/nginx/sites-{available,enabled}` include directories regardless of how or on what OS
