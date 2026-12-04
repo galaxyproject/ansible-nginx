@@ -2,7 +2,7 @@
 
 # Where to install nginx from
 # - os: the distribution's packages (APT on Debian-based, AppStream on EL, pkgin on SmartOS)
-# - nginx.org: the official nginx.org repository (EL and Debian-based)
+# - nginx.org: the official nginx.org repository (Debian, Ubuntu, and RHEL, Rocky, AlmaLinux, CentOS, Oracle Linux)
 nginx_source: os
 
 # nginx.org repository to use when nginx_source is nginx.org: stable or mainline

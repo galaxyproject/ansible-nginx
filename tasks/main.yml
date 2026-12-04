@@ -1,6 +1,20 @@
 ---
 # main tasks file for galaxyproject.nginx
 
+- name: Check nginx source options
+  ansible.builtin.assert:
+    that:
+      - nginx_source in ['os', 'nginx.org']
+      - nginx_org_channel in ['stable', 'mainline']
+      - >-
+        nginx_source != 'nginx.org' or ansible_facts['distribution'] in
+        ['Debian', 'Ubuntu', 'RedHat', 'Rocky', 'AlmaLinux', 'CentOS', 'OracleLinux']
+    fail_msg: >-
+      nginx_source must be 'os' or 'nginx.org', nginx_org_channel must be 'stable' or 'mainline', and
+      nginx_source: nginx.org is only supported on Debian, Ubuntu, and Enterprise Linux (RHEL, Rocky, AlmaLinux,
+      CentOS, Oracle Linux).
+    quiet: true
+
 - name: Include install tasks
   ansible.builtin.include_tasks: "install-{{ ansible_facts['pkg_mgr'] }}.yml"
 
