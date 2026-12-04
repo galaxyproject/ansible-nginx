@@ -9,8 +9,9 @@ An [Ansible][ansible] role for installing and managing [nginx][nginx] servers.
 ## Requirements
 
 This role installs nginx from APT on Debian-based systems, the AppStream DNF repository on Enterprise Linux systems, or
-pkgin on SmartOS. On Debian-based and Enterprise Linux systems, it can instead install nginx from the [official nginx.org
-repository][nginx-packages]. Other systems and installation methods are not supported.
+pkgin on SmartOS. On Debian, Ubuntu, and Enterprise Linux (RHEL, Rocky, AlmaLinux, CentOS, and Oracle Linux), it can
+instead install nginx from the [official nginx.org repository][nginx-packages]. Other systems and installation methods
+are not supported.
 
 Installing from nginx.org on Debian-based systems requires the `python3-debian` package on the managed host, for the
 `ansible.builtin.deb822_repository` module.
@@ -25,7 +26,7 @@ All variables are optional.
 
 | name | default | description |
 | --- | --- | --- |
-| `nginx_source` | `os` | Where to install nginx from: `os` for the distribution's packages, or `nginx.org` for the official nginx.org repository (EL and Debian-based only, see [Installing from nginx.org](#installing-from-nginxorg)). |
+| `nginx_source` | `os` | Where to install nginx from: `os` for the distribution's packages, or `nginx.org` for the official nginx.org repository (Debian, Ubuntu, and EL only, see [Installing from nginx.org](#installing-from-nginxorg)). |
 | `nginx_org_channel` | `stable` | nginx.org repository to use when `nginx_source` is `nginx.org`: `stable` or `mainline`. |
 | `nginx_extra_packages` | empty list | Additional packages to install on EL and Debian-based systems in the same transaction as nginx, such as dynamic modules. |
 | `nginx_load_modules` | empty list | Dynamic modules to load on EL, or with `nginx_source: nginx.org`, a list of dictionaries with keys `path` (relative to the modules directory, `/usr/lib64/nginx/modules` on EL and `/usr/lib/nginx/modules` on Debian-based systems, or absolute) and `order` (default `50`). |
