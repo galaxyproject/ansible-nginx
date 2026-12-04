@@ -37,8 +37,8 @@ All variables are optional.
 | `nginx_default_redirect_uri` | undefined | On EL, or with `nginx_source: nginx.org`, a default `server {}` is enabled. This option controls what URI the default server should be redirected to. nginx variables are supported. |
 | `nginx_enable_default_server` | `true` | Enable/disable the default `server {}` on EL, or with `nginx_source: nginx.org`. |
 | `nginx_conf_dir` | `/etc/nginx` | nginx configuration directory |
-| `nginx_user` | undefined (use distribution default) | User to run nginx as |
-| `nginx_group` | undefined (use distribution default) | Group to run nginx as |
+| `nginx_conf_user` | `nginx` (`www` on SmartOS) | User to run nginx as. Ignored on Debian-based systems unless `nginx_source` is `nginx.org`. |
+| `nginx_conf_group` | group with the same name as the user (`www` on SmartOS) | Group to run nginx as. Ignored on Debian-based systems unless `nginx_source` is `nginx.org`. |
 
 ### Installing from nginx.org
 
