@@ -9,8 +9,9 @@ An [Ansible][ansible] role for installing and managing [nginx][nginx] servers.
 ## Requirements
 
 This role installs nginx from APT on Debian-based systems, the AppStream DNF repository on Enterprise Linux systems, or
-pkgin on SmartOS. On Debian-based and Enterprise Linux systems, it can instead install nginx from the [official nginx.org
-repository][nginx-packages]. Other systems and installation methods are not supported.
+pkgin on SmartOS. On Debian, Ubuntu, and Enterprise Linux (RHEL, Rocky, AlmaLinux, CentOS, and Oracle Linux), it can
+instead install nginx from the [official nginx.org repository][nginx-packages]. Other systems and installation methods
+are not supported.
 
 Installing from nginx.org on Debian-based systems requires the `python3-debian` package on the managed host, for the
 `ansible.builtin.deb822_repository` module.
@@ -25,10 +26,10 @@ All variables are optional.
 
 | name | default | description |
 | --- | --- | --- |
-| `nginx_source` | `os` | Where to install nginx from: `os` for the distribution's packages, or `nginx.org` for the official nginx.org repository (EL and Debian-based only, see [Installing from nginx.org](#installing-from-nginxorg)). |
+| `nginx_source` | `os` | Where to install nginx from: `os` for the distribution's packages, or `nginx.org` for the official nginx.org repository (Debian, Ubuntu, and EL only, see [Installing from nginx.org](#installing-from-nginxorg)). |
 | `nginx_org_channel` | `stable` | nginx.org repository to use when `nginx_source` is `nginx.org`: `stable` or `mainline`. |
 | `nginx_extra_packages` | empty list | Additional packages to install on EL and Debian-based systems in the same transaction as nginx, such as dynamic modules. |
-| `nginx_load_modules` | empty list | Dynamic modules to load on EL, or with `nginx_source: nginx.org`, a list of dictionaries with keys `path` (relative to the modules directory, `/usr/lib64/nginx/modules` on EL and `/usr/lib/nginx/modules` on Debian-based systems, or absolute) and `order` (default `50`). |
+| `nginx_load_modules` | empty list | Dynamic modules to load, a list of dictionaries with keys `path` (relative to the modules directory, `/usr/lib64/nginx/modules` on EL and `/usr/lib/nginx/modules` on Debian-based systems, or absolute) and `order` (default `50`). Only used on EL, or with `nginx_source: nginx.org`. |
 | `nginx_flavor` | `core` | nginx package to install (for choices, see the `nginx` metapackage providers for your Debian-based distribution, the value is the package name after `nginx-`). Ignored on RedHat- and pkgin-based distributions, and with `nginx_source: nginx.org`. |
 | `nginx_servers` | empty list | A list of `server {}` (virtualhost) templates (relative to `nginx_server_src_dir`, file ending `.j2` is automatically added to list entries when searching). |
 | `nginx_ssl_servers` | empty list | Like `nginx_servers`, but only installed if SSL is configured. |
@@ -36,13 +37,18 @@ All variables are optional.
 | `nginx_default_redirect_uri` | undefined | On EL, or with `nginx_source: nginx.org`, a default `server {}` is enabled. This option controls what URI the default server should be redirected to. nginx variables are supported. |
 | `nginx_enable_default_server` | `true` | Enable/disable the default `server {}` on EL, or with `nginx_source: nginx.org`. |
 | `nginx_conf_dir` | `/etc/nginx` | nginx configuration directory |
-| `nginx_user` | undefined (use distribution default) | User to run nginx as |
-| `nginx_group` | undefined (use distribution default) | Group to run nginx as |
+| `nginx_conf_user` | `nginx` (`www` on SmartOS) | User to run nginx as. Ignored on Debian-based systems unless `nginx_source` is `nginx.org`. |
+| `nginx_conf_group` | group with the same name as the user (`www` on SmartOS) | Group to run nginx as. Ignored on Debian-based systems unless `nginx_source` is `nginx.org`. |
 
 ### Installing from nginx.org
 
 With `nginx_source: nginx.org`, the role configures the nginx.org `stable` or `mainline` repository and installs nginx
 from it. On Debian-based systems, APT is configured to prefer packages from the nginx.org repository.
+
+This is only supported for new installations. On a host where nginx is already installed from the distribution's
+packages, that nginx may be left in place. Changing `nginx_source` back to `os` does not remove the nginx.org repository
+or, on Debian-based systems, the APT preference for it. If a run is interrupted after the nginx.org repository is added,
+run `apt-get update` on the host before running the role again.
 
 Note that the nginx.org packages do not follow distribution conventions for configuration and layout. However, this role
 does configure Debian-style `/etc/nginx/sites-{available,enabled}` include directories regardless of how or on what OS

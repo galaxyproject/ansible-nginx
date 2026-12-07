@@ -34,12 +34,11 @@
           Pin: release o=nginx
           Pin-Priority: 900
         mode: "0644"
-      register: __nginx_org_pin
 
     - name: Install nginx (nginx.org)
       ansible.builtin.apt:
         name: "{{ ['nginx'] + nginx_extra_packages }}"
-        update_cache: "{{ __nginx_org_repo is changed or __nginx_org_pin is changed }}"
+        update_cache: "{{ __nginx_org_repo is changed }}"
       notify:
         - Restart nginx
 
