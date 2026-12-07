@@ -21,6 +21,7 @@
         suites: "{{ ansible_facts['distribution_release'] }}"
         components: nginx
         signed_by: https://nginx.org/keys/nginx_signing.key
+      register: __nginx_org_repo
 
     # Distributions may ship higher versions of nginx or of packages with the same names
     - name: Prefer packages from the nginx.org repository
@@ -34,11 +35,10 @@
           Pin-Priority: 900
         mode: "0644"
 
-    # Always update the cache: a previous run may have added the repository without updating it
     - name: Install nginx (nginx.org)
       ansible.builtin.apt:
         name: "{{ ['nginx'] + nginx_extra_packages }}"
-        update_cache: true
+        update_cache: "{{ __nginx_org_repo is changed }}"
       notify:
         - Restart nginx
 

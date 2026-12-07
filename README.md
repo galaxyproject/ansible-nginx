@@ -47,7 +47,8 @@ from it. On Debian-based systems, APT is configured to prefer packages from the 
 
 This is only supported for new installations. On a host where nginx is already installed from the distribution's
 packages, that nginx may be left in place. Changing `nginx_source` back to `os` does not remove the nginx.org repository
-or, on Debian-based systems, the APT preference for it.
+or, on Debian-based systems, the APT preference for it. If a run is interrupted after the nginx.org repository is added,
+run `apt-get update` on the host before running the role again.
 
 Note that the nginx.org packages do not follow distribution conventions for configuration and layout. However, this role
 does configure Debian-style `/etc/nginx/sites-{available,enabled}` include directories regardless of how or on what OS
